@@ -3,27 +3,26 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Housekeeping Control — Descargar / Herunterladen</title>
-<meta name="description" content="Descarga Housekeeping Control para Android (prueba cerrada). / Housekeeping Control für Android herunterladen (geschlossener Test).">
+<title>Housekeeping Control — Descargar</title>
+<meta name="description" content="Descarga Housekeeping Control para Android o guárdala en tu iPhone (prueba cerrada).">
 <style>
   :root{--noche:#0B1622;--turq:#19C7A0;--fondo:#F4F7F9;--texto:#101C2B;--suave:#5B6B7C;--borde:#E2EAF0}
   *{box-sizing:border-box} body{margin:0;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:var(--fondo);color:var(--texto)}
   .wrap{max-width:560px;margin:0 auto;padding:20px 16px 40px}
   .hero{background:var(--noche);color:#fff;border-radius:28px;padding:28px 24px;margin-bottom:16px}
   .mark{width:56px;height:56px;border-radius:16px;background:#132335;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:800;position:relative}
-  .mark i{position:absolute;right:9px;bottom:9px;width:10px;height:10px;border-radius:50%;background:var(--turq)}
+  .mark i{position:absolute;inset-inline-end:9px;bottom:9px;width:10px;height:10px;border-radius:50%;background:var(--turq)}
   h1{font-size:26px;margin:18px 0 6px} h1 b{color:var(--turq)}
   .sub{color:#C7D5E2;font-size:15px;line-height:1.5;margin:0}
-  .langs{display:flex;gap:8px;margin:16px 0}
-  .langs button{flex:1;min-height:48px;border-radius:999px;border:1px solid var(--borde);background:#fff;font-weight:800;font-size:15px;cursor:pointer;color:var(--suave)}
+  .langs{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+  .langs button{flex:1 1 22%;min-height:48px;border-radius:999px;border:1px solid var(--borde);background:#fff;font-weight:800;font-size:14px;cursor:pointer;color:var(--suave);padding:6px 4px}
   .langs button.on{background:var(--noche);color:#fff;border-color:var(--noche)}
   .card{background:#fff;border:1px solid var(--borde);border-radius:22px;padding:22px;margin-bottom:14px}
   .dl{display:block;text-align:center;background:var(--turq);color:#04231B;font-weight:800;font-size:18px;text-decoration:none;border-radius:16px;padding:18px 16px}
   .ver{text-align:center;color:var(--suave);font-size:13px;margin:10px 0 0}
-  h2{font-size:18px;margin:0 0 12px} ol{margin:0;padding-left:22px;line-height:1.65;font-size:15px}
+  h2{font-size:18px;margin:0 0 12px} ol{margin:0;padding-inline-start:22px;line-height:1.65;font-size:15px}
   .note{background:#FEF3C7;border-radius:14px;padding:14px 16px;font-size:14px;line-height:1.55;margin-top:14px}
   .foot{text-align:center;color:var(--suave);font-size:13px;line-height:1.6}
-  [hidden]{display:none!important}
 </style>
 </head>
 <body>
@@ -31,86 +30,75 @@
   <div class="hero">
     <div class="mark">H<i></i></div>
     <h1>Housekeeping <b>Control</b></h1>
-    <p class="sub" data-es>Tus jornadas y habitaciones, sin hotel ni jefe: tu registro es tuyo.</p>
-    <p class="sub" data-de hidden>Ihre Schichten und Zimmer, ohne Hotel oder Chef: Ihre Aufzeichnungen gehören Ihnen.</p>
+    <p class="sub" id="tagline"></p>
   </div>
 
-  <div class="langs">
-    <button id="btn-es" class="on" onclick="setLang('es')">🇪🇸 Español</button>
-    <button id="btn-de" onclick="setLang('de')">🇩🇪 Deutsch</button>
+  <div class="langs" id="langs" role="group" aria-label="Language"></div>
+
+  <div class="card">
+    <a class="dl" href="https://github.com/Diegorrv26/housekeeping-control-downloads/releases/download/v0.7.57/housekeeping-control-v0.7.57.apk" id="dlbtn"></a>
+    <p class="ver" id="verline"></p>
   </div>
 
   <div class="card">
-    <a class="dl" href="https://github.com/Diegorrv26/housekeeping-control-downloads/releases/download/v0.7.57/housekeeping-control-v0.7.57.apk">
-      <span data-es>⬇ Descargar para Android</span>
-      <span data-de hidden>⬇ Für Android herunterladen</span>
-    </a>
-    <p class="ver">
-      <span data-es>Versión 0.7.57 · Prueba cerrada · Gratis</span>
-      <span data-de hidden>Version 0.7.57 · Geschlossener Test · Kostenlos</span>
-    </p>
+    <h2 id="installTitle"></h2>
+    <ol id="installSteps"></ol>
+    <div class="note" id="updateNote"></div>
   </div>
 
-  <div class="card" data-es>
-    <h2>Cómo instalarla</h2>
-    <ol>
-      <li>Toca el botón verde y espera a que termine la descarga.</li>
-      <li>Abre el archivo descargado (<b>housekeeping-control-v0.7.57.apk</b>).</li>
-      <li>Si Android pide permiso para instalar desde el navegador, toca <b>Ajustes → Permitir</b> y vuelve atrás.</li>
-      <li>Toca <b>Instalar</b>. Si Play Protect avisa de que es una app desconocida, toca <b>Más detalles → Instalar de todos modos</b>: es normal fuera de Play Store durante la prueba cerrada.</li>
-      <li>Abre Housekeeping Control, crea tu cuenta y empieza tu prueba gratuita de 5 días.</li>
-    </ol>
-    <div class="note">💡 Cuando haya una versión nueva, la propia app te avisará al abrirla y podrás actualizarla ahí mismo, sin volver a esta página.</div>
+  <div class="card">
+    <h2 id="iphoneTitle"></h2>
+    <ol id="iphoneSteps"></ol>
+    <div class="note" id="iphoneNote"></div>
   </div>
 
-  <div class="card" data-de hidden>
-    <h2>So installieren Sie die App</h2>
-    <ol>
-      <li>Tippen Sie auf den grünen Button und warten Sie, bis der Download fertig ist.</li>
-      <li>Öffnen Sie die heruntergeladene Datei (<b>housekeeping-control-v0.7.57.apk</b>).</li>
-      <li>Falls Android nach der Erlaubnis fragt, aus dem Browser zu installieren: <b>Einstellungen → Zulassen</b>, dann zurück.</li>
-      <li>Tippen Sie auf <b>Installieren</b>. Falls Play Protect vor einer unbekannten App warnt: <b>Weitere Details → Trotzdem installieren</b> — das ist außerhalb des Play Store während des geschlossenen Tests normal.</li>
-      <li>Öffnen Sie Housekeeping Control, erstellen Sie Ihr Konto und starten Sie die kostenlose 5-Tage-Testphase.</li>
-    </ol>
-    <div class="note">💡 Bei einer neuen Version meldet sich die App beim Öffnen selbst, und Sie können direkt dort aktualisieren, ohne diese Seite erneut zu besuchen.</div>
-  </div>
-
-  <div class="card" data-es>
-    <h2>📱 ¿Tienes iPhone?</h2>
-    <ol>
-      <li>Abre este enlace en <b>Safari</b>: <a href="https://housekeeping-control-production.up.railway.app/">housekeeping-control-production.up.railway.app</a></li>
-      <li>Toca el botón <b>Compartir</b> (el cuadrado con la flecha hacia arriba).</li>
-      <li>Elige <b>Añadir a pantalla de inicio</b> y toca <b>Añadir</b>.</li>
-      <li>Housekeeping Control quedará en tu pantalla como una app más, siempre en la última versión.</li>
-    </ol>
-    <div class="note">💡 En iPhone no se descarga ningún archivo: la app vive en ese enlace y se guarda como icono. Crea tu cuenta y empieza tu prueba gratuita de 5 días.</div>
-  </div>
-
-  <div class="card" data-de hidden>
-    <h2>📱 Haben Sie ein iPhone?</h2>
-    <ol>
-      <li>Öffnen Sie diesen Link in <b>Safari</b>: <a href="https://housekeeping-control-production.up.railway.app/">housekeeping-control-production.up.railway.app</a></li>
-      <li>Tippen Sie auf <b>Teilen</b> (das Quadrat mit dem Pfeil nach oben).</li>
-      <li>Wählen Sie <b>Zum Home-Bildschirm</b> und tippen Sie auf <b>Hinzufügen</b>.</li>
-      <li>Housekeeping Control liegt dann wie eine App auf Ihrem Bildschirm, immer in der neuesten Version.</li>
-    </ol>
-    <div class="note">💡 Auf dem iPhone wird keine Datei heruntergeladen: Die App lebt unter diesem Link und wird als Symbol gespeichert. Konto erstellen und kostenlose 5-Tage-Testphase starten.</div>
-  </div>
-
-  <p class="foot">
-    <span data-es>Prueba cerrada con personas conocidas. Tus datos son tuyos: puedes exportarlos cuando quieras.</span>
-    <span data-de hidden>Geschlossener Test mit bekannten Personen. Ihre Daten gehören Ihnen: Export jederzeit möglich.</span>
-  </p>
+  <p class="foot" id="foot"></p>
 </div>
 <script>
-function setLang(l){
-  document.documentElement.lang=l;
-  document.querySelectorAll('[data-es]').forEach(e=>e.hidden=l!=='es');
-  document.querySelectorAll('[data-de]').forEach(e=>e.hidden=l!=='de');
-  document.getElementById('btn-es').classList.toggle('on',l==='es');
-  document.getElementById('btn-de').classList.toggle('on',l==='de');
+var APK='housekeeping-control-v0.7.57.apk';
+var APPURL='https://housekeeping-control-production.up.railway.app/';
+var LANGS=[
+ {code:'de',native:'Deutsch'},{code:'en',native:'English'},{code:'es',native:'Español'},
+ {code:'cs',native:'Čeština'},{code:'uk',native:'Українська'},{code:'rom',native:'Romani ćhib'},
+ {code:'ar',native:'العربية'},{code:'ro',native:'Română'}
+];
+var T={
+es:{title:'Descargar',tagline:'Tus jornadas y habitaciones, sin hotel ni jefe: tu registro es tuyo.',dl:'⬇ Descargar para Android',ver:'Versión 0.7.57 · Prueba cerrada · Gratis',install:'Cómo instalarla',steps:['Toca el botón verde y espera a que termine la descarga.','Abre el archivo descargado (<b>'+APK+'</b>).','Si Android pide permiso para instalar desde el navegador, toca <b>Ajustes → Permitir</b> y vuelve atrás.','Toca <b>Instalar</b>. Si Play Protect avisa de que es una app desconocida, toca <b>Más detalles → Instalar de todos modos</b>: es normal fuera de Play Store durante la prueba cerrada.','Abre Housekeeping Control, crea tu cuenta y empieza tu prueba gratuita de 5 días.'],update:'💡 Cuando haya una versión nueva, la propia app te avisará al abrirla y podrás actualizarla ahí mismo, sin volver a esta página.',iphone:'📱 ¿Tienes iPhone?',isteps:['Abre este enlace en <b>Safari</b>: <a href="'+APPURL+'">housekeeping-control-production.up.railway.app</a>','Toca el botón <b>Compartir</b> (el cuadrado con la flecha hacia arriba).','Elige <b>Añadir a pantalla de inicio</b> y toca <b>Añadir</b>.','Housekeeping Control quedará en tu pantalla como una app más, siempre en la última versión.'],inote:'💡 En iPhone no se descarga ningún archivo: la app vive en ese enlace y se guarda como icono. Crea tu cuenta y empieza tu prueba gratuita de 5 días.',foot:'Prueba cerrada con personas conocidas. Tus datos son tuyos: puedes exportarlos cuando quieras.'},
+de:{title:'Herunterladen',tagline:'Ihre Schichten und Zimmer, ohne Hotel oder Chef: Ihre Aufzeichnungen gehören Ihnen.',dl:'⬇ Für Android herunterladen',ver:'Version 0.7.57 · Geschlossener Test · Kostenlos',install:'So installieren Sie die App',steps:['Tippen Sie auf den grünen Button und warten Sie, bis der Download fertig ist.','Öffnen Sie die heruntergeladene Datei (<b>'+APK+'</b>).','Falls Android nach der Erlaubnis fragt, aus dem Browser zu installieren: <b>Einstellungen → Zulassen</b>, dann zurück.','Tippen Sie auf <b>Installieren</b>. Falls Play Protect vor einer unbekannten App warnt: <b>Weitere Details → Trotzdem installieren</b> — das ist außerhalb des Play Store während des geschlossenen Tests normal.','Öffnen Sie Housekeeping Control, erstellen Sie Ihr Konto und starten Sie die kostenlose 5-Tage-Testphase.'],update:'💡 Bei einer neuen Version meldet sich die App beim Öffnen selbst, und Sie können direkt dort aktualisieren, ohne diese Seite erneut zu besuchen.',iphone:'📱 Haben Sie ein iPhone?',isteps:['Öffnen Sie diesen Link in <b>Safari</b>: <a href="'+APPURL+'">housekeeping-control-production.up.railway.app</a>','Tippen Sie auf <b>Teilen</b> (das Quadrat mit dem Pfeil nach oben).','Wählen Sie <b>Zum Home-Bildschirm</b> und tippen Sie auf <b>Hinzufügen</b>.','Housekeeping Control liegt dann wie eine App auf Ihrem Bildschirm, immer in der neuesten Version.'],inote:'💡 Auf dem iPhone wird keine Datei heruntergeladen: Die App lebt unter diesem Link und wird als Symbol gespeichert. Konto erstellen und kostenlose 5-Tage-Testphase starten.',foot:'Geschlossener Test mit bekannten Personen. Ihre Daten gehören Ihnen: Export jederzeit möglich.'},
+en:{title:'Download',tagline:'Your shifts and rooms, with no hotel or boss: your records are yours.',dl:'⬇ Download for Android',ver:'Version 0.7.57 · Closed test · Free',install:'How to install it',steps:['Tap the green button and wait for the download to finish.','Open the downloaded file (<b>'+APK+'</b>).','If Android asks for permission to install from the browser, tap <b>Settings → Allow</b> and go back.','Tap <b>Install</b>. If Play Protect warns about an unknown app, tap <b>More details → Install anyway</b>: that is normal outside the Play Store during the closed test.','Open Housekeeping Control, create your account and start your free 5-day trial.'],update:'💡 When a new version is available, the app itself will tell you when you open it and you can update right there, without coming back to this page.',iphone:'📱 Do you have an iPhone?',isteps:['Open this link in <b>Safari</b>: <a href="'+APPURL+'">housekeeping-control-production.up.railway.app</a>','Tap the <b>Share</b> button (the square with the arrow pointing up).','Choose <b>Add to Home Screen</b> and tap <b>Add</b>.','Housekeeping Control will sit on your screen like any other app, always on the latest version.'],inote:'💡 On iPhone no file is downloaded: the app lives at that link and is saved as an icon. Create your account and start your free 5-day trial.',foot:'Closed test with people we know. Your data is yours: you can export it whenever you want.'},
+cs:{title:'Stáhnout',tagline:'Vaše směny a pokoje, bez hotelu a šéfa: vaše záznamy jsou vaše.',dl:'⬇ Stáhnout pro Android',ver:'Verze 0.7.57 · Uzavřený test · Zdarma',install:'Jak aplikaci nainstalovat',steps:['Klepněte na zelené tlačítko a počkejte, až se stahování dokončí.','Otevřete stažený soubor (<b>'+APK+'</b>).','Pokud Android požádá o povolení instalovat z prohlížeče, klepněte na <b>Nastavení → Povolit</b> a vraťte se zpět.','Klepněte na <b>Nainstalovat</b>. Pokud Play Protect varuje před neznámou aplikací, klepněte na <b>Další podrobnosti → Přesto nainstalovat</b>: mimo Play Store je to během uzavřeného testu normální.','Otevřete Housekeeping Control, vytvořte si účet a spusťte bezplatné 5denní zkušební období.'],update:'💡 Když bude k dispozici nová verze, aplikace vám to při otevření sama oznámí a můžete aktualizovat přímo v ní, bez návratu na tuto stránku.',iphone:'📱 Máte iPhone?',isteps:['Otevřete tento odkaz v <b>Safari</b>: <a href="'+APPURL+'">housekeeping-control-production.up.railway.app</a>','Klepněte na tlačítko <b>Sdílet</b> (čtverec se šipkou nahoru).','Vyberte <b>Přidat na plochu</b> a klepněte na <b>Přidat</b>.','Housekeeping Control bude na vaší obrazovce jako každá jiná aplikace, vždy v nejnovější verzi.'],inote:'💡 Na iPhonu se žádný soubor nestahuje: aplikace žije na tomto odkazu a uloží se jako ikona. Vytvořte si účet a spusťte bezplatné 5denní zkušební období.',foot:'Uzavřený test se známými lidmi. Vaše data jsou vaše: můžete je kdykoli exportovat.'},
+uk:{title:'Завантажити',tagline:'Ваші зміни та кімнати, без готелю й начальника: ваші записи належать вам.',dl:'⬇ Завантажити для Android',ver:'Версія 0.7.57 · Закритий тест · Безкоштовно',install:'Як встановити застосунок',steps:['Торкніться зеленої кнопки й зачекайте, доки завантаження завершиться.','Відкрийте завантажений файл (<b>'+APK+'</b>).','Якщо Android попросить дозвіл встановлювати з браузера, торкніться <b>Налаштування → Дозволити</b> і поверніться назад.','Торкніться <b>Встановити</b>. Якщо Play Protect попередить про невідомий застосунок, торкніться <b>Детальніше → Все одно встановити</b>: поза Play Store під час закритого тесту це нормально.','Відкрийте Housekeeping Control, створіть обліковий запис і почніть безкоштовний 5-денний пробний період.'],update:'💡 Коли з’явиться нова версія, сам застосунок повідомить про це під час відкриття, і ви зможете оновити його прямо там, не повертаючись на цю сторінку.',iphone:'📱 У вас iPhone?',isteps:['Відкрийте це посилання в <b>Safari</b>: <a href="'+APPURL+'">housekeeping-control-production.up.railway.app</a>','Торкніться кнопки <b>Поділитися</b> (квадрат зі стрілкою вгору).','Виберіть <b>На початковий екран</b> і торкніться <b>Додати</b>.','Housekeeping Control буде на вашому екрані, як будь-який інший застосунок, завжди в найновішій версії.'],inote:'💡 На iPhone жоден файл не завантажується: застосунок живе за цим посиланням і зберігається як значок. Створіть обліковий запис і почніть безкоштовний 5-денний пробний період.',foot:'Закритий тест зі знайомими людьми. Ваші дані належать вам: експорт можливий будь-коли.'},
+rom:{title:'Le tele',tagline:'Tire butja thaj kherora, bi hotelo bi shefo: tire lekhavimata si tire.',dl:'⬇ Le tele vash Android',ver:'Versija 0.7.57 · Phandado testo · Bi pokin',install:'Sar te instalisares la',steps:['Tshuv po zeleno butono thaj azhuker zhi kana agorel o le tele.','Putar o lino fichiero (<b>'+APK+'</b>).','Kana Android mangel permiso te instalisares andar o browsero, tshuv po <b>Ajustes → Permitir</b> thaj irin tut palal.','Tshuv po <b>Instalisar</b>. Kana Play Protect phenel ke si biprinzhardi aplikacija, tshuv po <b>Más detalles → Instalar de todos modos</b>: si normalo avral Play Store ando phandado testo.','Putar Housekeeping Control, ker tiro konto thaj startisar tiri bi pokin proba 5 dives.'],update:'💡 Kana si nevi versija, i aplikacija phenela tuke kana putares la thaj dashtis te aktualisares kathe, bi te irines tut kadi pagina.',iphone:'📱 Si tut iPhone?',isteps:['Putar kado linko ando <b>Safari</b>: <a href="'+APPURL+'">housekeeping-control-production.up.railway.app</a>','Tshuv po butono <b>Compartir</b> (o kvadrato e strelkasa upre).','Alosar <b>Añadir a pantalla de inicio</b> thaj tshuv po <b>Añadir</b>.','Housekeeping Control avela po tiro ekran sar aver aplikacija, sajek andi maj nevi versija.'],inote:'💡 Po iPhone khanik fichiero na lel pes tele: i aplikacija zhivel ando kado linko thaj gardisarel pes sar ikona. Ker tiro konto thaj startisar tiri bi pokin proba 5 dives.',foot:'Phandado testo prinzharde manushenca. Tire data si tire: dashtis te eksportines kana kames.'},
+ar:{title:'تنزيل',tagline:'وردياتك وغرفك، من دون فندق أو مدير: سجلاتك ملكك.',dl:'⬇ تنزيل لأندرويد',ver:'الإصدار 0.7.57 · اختبار مغلق · مجانًا',install:'طريقة التثبيت',steps:['اضغط الزر الأخضر وانتظر حتى ينتهي التنزيل.','افتح الملف الذي تم تنزيله (<b>'+APK+'</b>).','إذا طلب أندرويد إذنًا للتثبيت من المتصفح، اضغط <b>الإعدادات ← السماح</b> ثم عد إلى الخلف.','اضغط <b>تثبيت</b>. إذا حذّرك Play Protect من تطبيق غير معروف، اضغط <b>مزيد من التفاصيل ← التثبيت على أي حال</b>: هذا طبيعي خارج متجر Play أثناء الاختبار المغلق.','افتح Housekeeping Control، أنشئ حسابك وابدأ تجربتك المجانية لمدة 5 أيام.'],update:'💡 عندما يتوفر إصدار جديد، سيخبرك التطبيق نفسه عند فتحه ويمكنك التحديث من هناك مباشرة، من دون العودة إلى هذه الصفحة.',iphone:'📱 هل لديك آيفون؟',isteps:['افتح هذا الرابط في <b>Safari</b>: <a href="'+APPURL+'">housekeeping-control-production.up.railway.app</a>','اضغط زر <b>مشاركة</b> (المربع الذي فيه سهم إلى الأعلى).','اختر <b>إضافة إلى الشاشة الرئيسية</b> واضغط <b>إضافة</b>.','سيظهر Housekeeping Control على شاشتك مثل أي تطبيق آخر، ودائمًا بأحدث إصدار.'],inote:'💡 على آيفون لا يتم تنزيل أي ملف: التطبيق يعيش في هذا الرابط ويُحفظ كأيقونة. أنشئ حسابك وابدأ تجربتك المجانية لمدة 5 أيام.',foot:'اختبار مغلق مع أشخاص معروفين. بياناتك ملكك: يمكنك تصديرها متى شئت.'},
+ro:{title:'Descarcă',tagline:'Turele și camerele tale, fără hotel și fără șef: înregistrările tale sunt ale tale.',dl:'⬇ Descarcă pentru Android',ver:'Versiunea 0.7.57 · Test închis · Gratuit',install:'Cum o instalezi',steps:['Apasă butonul verde și așteaptă să se termine descărcarea.','Deschide fișierul descărcat (<b>'+APK+'</b>).','Dacă Android cere permisiunea de a instala din browser, apasă <b>Setări → Permite</b> și întoarce-te.','Apasă <b>Instalează</b>. Dacă Play Protect avertizează despre o aplicație necunoscută, apasă <b>Mai multe detalii → Instalează oricum</b>: este normal în afara Play Store în timpul testului închis.','Deschide Housekeeping Control, creează-ți contul și începe proba gratuită de 5 zile.'],update:'💡 Când va exista o versiune nouă, aplicația însăși te va anunța la deschidere și o vei putea actualiza chiar acolo, fără să revii la această pagină.',iphone:'📱 Ai iPhone?',isteps:['Deschide acest link în <b>Safari</b>: <a href="'+APPURL+'">housekeeping-control-production.up.railway.app</a>','Apasă butonul <b>Distribuie</b> (pătratul cu săgeata în sus).','Alege <b>Adaugă pe ecranul principal</b> și apasă <b>Adaugă</b>.','Housekeeping Control va sta pe ecranul tău ca orice altă aplicație, mereu în cea mai nouă versiune.'],inote:'💡 Pe iPhone nu se descarcă niciun fișier: aplicația trăiește la acest link și se salvează ca pictogramă. Creează-ți contul și începe proba gratuită de 5 zile.',foot:'Test închis cu persoane cunoscute. Datele tale sunt ale tale: le poți exporta oricând.'}
+};
+function setLang(code){
+  var t=T[code]||T.es;
+  document.documentElement.lang=(code==='rom'?'rmy':code);
+  document.documentElement.dir=(code==='ar'?'rtl':'ltr');
+  document.title='Housekeeping Control — '+t.title;
+  document.getElementById('tagline').textContent=t.tagline;
+  document.getElementById('dlbtn').textContent=t.dl;
+  document.getElementById('verline').textContent=t.ver;
+  document.getElementById('installTitle').textContent=t.install;
+  document.getElementById('installSteps').innerHTML=t.steps.map(function(s){return '<li>'+s+'</li>'}).join('');
+  document.getElementById('updateNote').textContent=t.update;
+  document.getElementById('iphoneTitle').textContent=t.iphone;
+  document.getElementById('iphoneSteps').innerHTML=t.isteps.map(function(s){return '<li>'+s+'</li>'}).join('');
+  document.getElementById('iphoneNote').textContent=t.inote;
+  document.getElementById('foot').textContent=t.foot;
+  document.querySelectorAll('#langs button').forEach(function(b){b.classList.toggle('on',b.dataset.lang===code)});
 }
-if((navigator.language||'').toLowerCase().startsWith('de')) setLang('de');
+var box=document.getElementById('langs');
+LANGS.forEach(function(l){
+  var b=document.createElement('button');
+  b.type='button';b.dataset.lang=l.code;b.textContent=l.native;
+  b.onclick=function(){setLang(l.code)};
+  box.appendChild(b);
+});
+var nav=(navigator.language||'es').toLowerCase().split('-')[0];
+if(nav==='rmy'||nav==='rom') nav='rom';
+setLang(T[nav]?nav:'es');
 </script>
 </body>
 </html>
